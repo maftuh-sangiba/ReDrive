@@ -65,26 +65,24 @@ class DashboardScreen extends StatelessWidget {
                     iconPath: 'assets/images/svg/dashboard/temp.svg',
                     progress: (data.coolantTemp / 120).clamp(0.0, 1.0),
                   ),
-                  TelemetryCard(
-                    title: l.voltage,
-                    value: data.voltage,
-                    fractionDigits: 1,
-                    unit: 'V',
-                    iconPath: 'assets/images/svg/dashboard/battery.svg',
-                    progress: ((data.voltage - 10) / 5).clamp(0.0, 1.0),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 12),
-            FuelConsumptionCard(
-              instantValue: instantFuel,
-              averageValue: instantFuel > 0 ? instantFuel * 0.95 : 0.0,
-              onResetTrip: () {},
-            ),
-          ],
-        ),
-      ),
-    );
+                   TelemetryCard(
+                     title: l.voltage,
+                     value: data.voltage,
+                     fractionDigits: 1,
+                     unit: 'V',
+                     iconPath: 'assets/images/svg/dashboard/battery.svg',
+                     progress: ((data.voltage - 10) / 5).clamp(0.0, 1.0),
+                   ),
+                   FuelConsumptionCard(
+                     instantValue: instantFuel > 0 ? (100.0 / instantFuel) : 0.0,
+                     averageValue: instantFuel > 0 ? (100.0 / instantFuel) * 0.95 : 0.0,
+                   ),
+                 ],
+               ),
+             ),
+           ],
+         ),
+       ),
+     );
   }
 }

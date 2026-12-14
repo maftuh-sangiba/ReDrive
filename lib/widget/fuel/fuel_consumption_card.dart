@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:redrive/widget/home_screen/telemetry_card.dart';
 
 class FuelConsumptionCard extends StatelessWidget {
   final double instantValue;
   final double averageValue;
-  final String instantUnit;
-  final String averageUnit;
-  final VoidCallback onResetTrip;
+  final String iconPath;
 
   const FuelConsumptionCard({
     Key? key,
     required this.instantValue,
     required this.averageValue,
-    this.instantUnit = 'L/100km',
-    this.averageUnit = 'L/100km',
-    required this.onResetTrip,
+    this.iconPath = 'assets/images/svg/dashboard/speed.svg',
   }) : super(key: key);
 
   @override
@@ -22,50 +19,46 @@ class FuelConsumptionCard extends StatelessWidget {
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(12.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.between,
               children: [
-                const Text('Fuel Consumption', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                IconButton(
-                  icon: const Icon(Icons.refresh, size: 20),
-                  tooltip: 'Reset Trip',
-                  onPressed: onResetTrip,
-                ),
+                if (iconPath.isNotEmpty) ...[
+                  Image.asset(iconPath, width: 24, height: 24, errorBuilder: (_, __, ___) => const Icon(Icons.local_gas_station, size: 24)),
+                  const SizedBox(width: 8),
+                ],
+                const Text('Fuel Efficiency', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
               ],
             ),
-            const Divider(),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Instant', style: TextStyle(fontSize: 12, color: Colors.grey)),
-                    const SizedBox(height: 4),
+                    const Text('Inst', style: TextStyle(fontSize: 10, color: Colors.grey)),
                     Text(
                       instantValue > 0 ? instantValue.toStringAsFixed(1) : '--.-',
-                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     ),
-                    Text(instantUnit, style: const TextStyle(fontSize: 12, color: Colors.grey)),
                   ],
                 ),
-                Container(height: 40, width: 1, color: Colors.grey.shade300),
                 Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Average', style: TextStyle(fontSize: 12, color: Colors.grey)),
-                    const SizedBox(height: 4),
+                    const Text('Avg', style: TextStyle(fontSize: 10, color: Colors.grey)),
                     Text(
                       averageValue > 0 ? averageValue.toStringAsFixed(1) : '--.-',
-                      style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     ),
-                    Text(averageUnit, style: const TextStyle(fontSize: 12, color: Colors.grey)),
                   ],
                 ),
               ],
             ),
+            const Text('km/L', style: TextStyle(fontSize: 11, color: Colors.grey, fontWeight: FontWeight.w500)),
           ],
         ),
       ),
