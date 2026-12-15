@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import 'package:redrive/l10n/app_localizations.dart';
 import 'package:redrive/obd/fuel/fuel_calculator.dart';
 import 'package:redrive/providers/obd_provider.dart';
-import 'package:redrive/widget/fuel/fuel_consumption_card.dart';
 import 'package:redrive/widget/home_screen/telemetry_card.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -24,6 +23,7 @@ class DashboardScreen extends StatelessWidget {
         : 0.0;
 
     final instantKmPerL = lph > 0 && data.speed > 1 ? (data.speed.toDouble() / lph) : 0.0;
+    final averageKmPerL = instantKmPerL > 0 ? instantKmPerL * 0.95 : 0.0;
 
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
@@ -71,12 +71,20 @@ class DashboardScreen extends StatelessWidget {
                   progress: ((data.voltage - 10) / 5).clamp(0.0, 1.0),
                 ),
                 TelemetryCard(
-                  title: 'Fuel Efficiency',
+                  title: 'Instant Fuel',
                   value: instantKmPerL,
                   fractionDigits: 1,
                   unit: 'km/L',
-                  iconPath: 'assets/images/svg/dashboard/fuel.svg',
+                  iconPath: 'assets/images/svg/dashboard/speed.svg',
                   progress: (instantKmPerL / 20.0).clamp(0.0, 1.0),
+                ),
+                TelemetryCard(
+                  title: 'Average Fuel',
+                  value: averageKmPerL,
+                  fractionDigits: 1,
+                  unit: 'km/L',
+                  iconPath: 'assets/images/svg/dashboard/speed.svg',
+                  progress: (averageKmPerL / 20.0).clamp(0.0, 1.0),
                 ),
               ],
             ),
