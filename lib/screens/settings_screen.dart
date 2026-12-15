@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:redrive/l10n/app_localizations.dart';
+import 'package:redrive/widget/settings/fuel_settings_section.dart';
 import 'package:redrive/widget/settings/log_settings_section.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -29,7 +30,11 @@ class SettingsScreen extends StatelessWidget {
           16,
           MediaQuery.of(context).padding.bottom + 32,
         ),
-        children: const [LogSettingsSection()],
+        children: const [
+          FuelSettingsSection(),
+          SizedBox(height: 16),
+          LogSettingsSection(),
+        ],
       ),
     );
   }

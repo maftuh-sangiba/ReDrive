@@ -70,9 +70,13 @@ class DashboardScreen extends StatelessWidget {
                   iconPath: 'assets/images/svg/dashboard/battery.svg',
                   progress: ((data.voltage - 10) / 5).clamp(0.0, 1.0),
                 ),
-                FuelConsumptionCard(
-                  instantValue: instantKmPerL,
-                  averageValue: instantKmPerL > 0 ? instantKmPerL * 0.95 : 0.0,
+                TelemetryCard(
+                  title: 'Fuel Efficiency',
+                  value: instantKmPerL,
+                  fractionDigits: 1,
+                  unit: 'km/L',
+                  iconPath: 'assets/images/svg/dashboard/fuel.svg',
+                  progress: (instantKmPerL / 20.0).clamp(0.0, 1.0),
                 ),
               ],
             ),
